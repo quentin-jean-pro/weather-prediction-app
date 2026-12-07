@@ -78,6 +78,24 @@ jupyter lab notebooks/weather_prediction_analysis.ipynb
 
 ---
 
+## 📊 Results (from the committed notebook)
+
+Five models compared on the same held-out 20 % test set:
+
+| Model | Accuracy | Precision | Recall | F1 | ROC-AUC | Brier |
+|---|---|---|---|---|---|---|
+| **XGBoost** | 0.861 | 0.767 | 0.546 | **0.638** | **0.895** | **0.100** |
+| Dense network (Keras) | 0.857 | 0.743 | 0.553 | 0.634 | 0.890 | 0.102 |
+| Random Forest | 0.856 | 0.781 | 0.496 | 0.607 | 0.887 | 0.104 |
+| Logistic regression | 0.845 | 0.728 | 0.492 | 0.587 | 0.867 | 0.112 |
+| Decision tree | 0.840 | 0.704 | 0.492 | 0.579 | 0.845 | 0.118 |
+
+After hyper-parameter tuning, XGBoost reaches ROC-AUC 0.900 (0.902 after probability calibration). The served model answers in about 1 ms per prediction on a laptop CPU.
+
+**Limits.** The train/test split is random (stratified), not chronological: consecutive days of the same station can fall on both sides, which makes the scores somewhat optimistic for true next-day forecasting. Recall stays around 0.55: about half of the rainy days are missed at the default threshold.
+
+---
+
 ## 👤 Author
 
 **Quentin JEAN**  
